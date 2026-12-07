@@ -20,12 +20,14 @@ The original page videos remain hosted by the source video provider. Checkout an
 
 ## Infrastructure
 
-- Payments: Authorize.Net Accept.js and Customer Profiles for new checkouts and one-click upgrades. Historical NMI profiles and refunds remain supported.
+- Payments: NMI Collect.js hosted fields for the initial checkout, NMI Customer Vault for one-click upgrades, and NMI transaction/refund reconciliation.
 - Database: a dedicated Neon Postgres database configured through this project's `DATABASE_URL`; it must not point to another offer's database.
-- Hosting: Vercel Node function through `api/index.mjs`.
-- Admin: `/admin`, PIN `67`; protected lead data PIN `0720`.
+- Hosting: Node-compatible deployment through `server.mjs` (or the included Vercel adapter if intentionally used).
+- Admin: `/admin`, PIN `127`; protected lead data PIN `0720`.
 
-Create a separate Vercel project from this repository, provision a separate Neon database for it, and populate the variables listed in `.env.example`. Never commit production credentials.
+Create a separate deployment and a dedicated Neon database for this offer, then populate the variables listed in `.env.example`. Never point this clone at QLabs' production database and never commit production credentials.
+
+The active payment path requires `NMI_ENV`, `NMI_PUBLIC_KEY`, and `NMI_PRIVATE_KEY`. The public key is exposed only to NMI's hosted tokenization script; the private key remains server-side.
 
 ## Local verification
 
